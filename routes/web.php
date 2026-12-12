@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+| Public registration is disabled: accounts are created by the admin.
+*/
+
+Auth::routes(['register' => false, 'reset' => false, 'confirm' => false, 'verify' => false]);
+
+Route::redirect('/', '/dashboard');
+
+Route::middleware('auth')->group(function () {
+
+    Route::view('/dashboard', 'dashboard')->name('dashboard');
+
+    // Admin: academic structure, students, teachers, users
+    Route::middleware('role:admin')->group(function () {
+        //
+    });
+
+    // Admin + Accountant: fees & payments
+    Route::middleware('role:admin,accountant')->group(function () {
+        //
+    });
+
+    // Teacher: library uploads, timetable
+    Route::middleware('role:admin,teacher')->group(function () {
+        //
+    });
+
+    // Parent portal
+    Route::middleware('role:parent')->prefix('parent')->name('parent.')->group(function () {
+        //
+    });
+
+    // Student portal
+    Route::middleware('role:student')->prefix('student')->name('student.')->group(function () {
+        //
+    });
+});
